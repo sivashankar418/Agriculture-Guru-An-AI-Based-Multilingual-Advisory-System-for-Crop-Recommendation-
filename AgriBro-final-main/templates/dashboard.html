@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.png') }}">
+    <title>{{ t["app_name"] }} | {{ t["dashboard"] }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('/static/bg.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px;
+            margin-top: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            background-color: #f0ffc7;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .user-info {
+            color: #236c25;
+        }
+
+        .user-info p {
+            margin: 0;
+            color: #44680c;
+            font-weight: 300;
+        }
+
+        .logout-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            text-decoration: none;
+            color: #333;
+            background: #f9f9f9;
+        }
+
+        .feature-card:hover {
+            background: #eafbea;
+            transform: translateY(-5px);
+        }
+
+        .feature-card-1 {
+            border: 1px solid #000;
+            border-radius: 10px;
+            padding: 6px 10px;
+            text-decoration: none;
+            background: #f9f9f9;
+            font-weight: bold;
+        }
+
+        .feature-card-1:hover {
+            background: #a3ffa3;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            margin-top: 10px;
+            color: #4CAF50;
+        }
+
+        .feature-desc {
+            margin-top: 10px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🌐 Language Selector -->
+<div style="position:fixed; top:15px; right:20px; z-index:999;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<div class="container">
+
+    <div class="dashboard-header">
+        <div class="user-info">
+            <h1>{{ t["welcome_back"] }}, {{ name }}!</h1>
+            <p>{{ t["assistant_tagline"] }}</p>
+        </div>
+
+        <a href="{{ url_for('ai_dashboard') }}" class="feature-card-1">
+            🤖 {{ t["ai_dashboard"] }}
+        </a>
+
+        <a href="{{ url_for('current_crop') }}" class="feature-card-1">
+            🌾 {{ t["current_crops"] }}
+        </a>
+
+        <a href="/news.html" class="feature-card-1">
+            📰 {{ t["news"] }}
+        </a>
+
+        <a href="/logout" class="logout-btn">
+            {{ t["logout"] }}
+        </a>
+    </div>
+
+    <div class="features-grid">
+
+        <a href="/weather" class="feature-card">
+            <div class="feature-title">☀ {{ t["weather"] }}</div>
+            <div class="feature-desc">{{ t["weather_desc"] }}</div>
+        </a>
+
+        <a href="{{ url_for('market_price') }}" class="feature-card">
+            <div class="feature-title">💹 {{ t["market_price"] }}</div>
+            <div class="feature-desc">{{ t["market_price_desc"] }}</div>
+        </a>
+
+        <a href="/pest" class="feature-card">
+            <div class="feature-title">🪲 {{ t["pest"] }}</div>
+            <div class="feature-desc">{{ t["pest_desc"] }}</div>
+        </a>
+
+        <a href="/tips.html" class="feature-card">
+            <div class="feature-title">💡 {{ t["tips"] }}</div>
+            <div class="feature-desc">{{ t["tips_desc"] }}</div>
+        </a>
+
+        <a href="/soilreport" class="feature-card">
+            <div class="feature-title">📈 {{ t["soil_report"] }}</div>
+            <div class="feature-desc">{{ t["soil_report_desc"] }}</div>
+        </a>
+
+        <a href="/tncrop" class="feature-card">
+            <div class="feature-title">🌱 {{ t["tn_crop"] }}</div>
+            <div class="feature-desc">{{ t["tn_crop_desc"] }}</div>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

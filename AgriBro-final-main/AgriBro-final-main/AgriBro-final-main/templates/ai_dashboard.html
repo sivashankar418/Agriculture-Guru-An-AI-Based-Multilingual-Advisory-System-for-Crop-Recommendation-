@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI-Powered Agri Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #9be15d, #00e3ae);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+            color: #2f855a;
+        }
+        h2 {
+            color: #2b6cb0;
+            margin-top: 30px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #2b6cb0;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        .value-box {
+            background-color: #f7fff9;
+            padding: 12px 16px;
+            border-left: 5px solid #2f855a;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌾 Welcome, {{ name }}</h1>
+
+        <div class="value-box">
+            <strong>🧪 Soil Type:</strong> {{ soil_type }}
+        </div>
+
+        <h2>☁️ Weather Forecast</h2>
+        <ul>
+            <li><strong>Temperature:</strong> {{ temp }} °C</li>
+            <li><strong>Humidity:</strong> {{ humidity }}%</li>
+            <li><strong>Condition:</strong> {{ weather_desc }}</li>
+        </ul>
+
+        <h2>💧 IoT Humidity & Irrigation Tip</h2>
+        <ul>
+            <li><strong>Soil Humidity:</strong> {{ iot_humidity }}%</li>
+            <li><strong>Suggestion:</strong> {{ irrigation_tip }}</li>
+        </ul>
+
+        <h2>🌱 Crop Status</h2>
+        <p>{{ crop_display }}</p>
+
+        <h2>📊 Market Prices</h2>
+        <table>
+            <tr>
+                <th>Crop</th>
+                <th>Month</th>
+                <th>Price (₹)</th>
+            </tr>
+            {% for index, row in market_rates.iterrows() %}
+                <tr>
+                    <td>{{ row['commodity_name'] }}</td>
+                    <td>{{ row['month'].strftime('%Y-%m') }}</td>
+                    <td>{{ row['avg_modal_price'] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

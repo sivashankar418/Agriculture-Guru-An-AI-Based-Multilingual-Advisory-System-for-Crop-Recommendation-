@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t["pest_title"] }} | AgriBro</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.png') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f9fff2;
+        }
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+        }
+        .pest-container {
+            margin-top: 20px;
+        }
+        .pest-item {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .pest-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .pest-section {
+            margin-top: 10px;
+        }
+        .pest-section strong {
+            color: #4CAF50;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🌐 Language Selector -->
+<div style="position:fixed; top:15px; right:20px; z-index:999;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<h1>{{ t["pest_title"] }}</h1>
+
+<div class="pest-container">
+
+    <div class="pest-item">
+        <div class="pest-title">1. {{ t["leaf_spot"] }}</div>
+        <div class="pest-section"><strong>{{ t["affected_crops"] }}:</strong> Tomato, Brinjal, Chilli</div>
+        <div class="pest-section"><strong>{{ t["symptoms"] }}:</strong> {{ t["leaf_spot_symptoms"] }}</div>
+        <div class="pest-section"><strong>{{ t["solution"] }}:</strong> {{ t["leaf_spot_solution"] }}</div>
+        <div class="pest-section"><strong>{{ t["diy"] }}:</strong> {{ t["leaf_spot_diy"] }}</div>
+    </div>
+
+    <div class="pest-item">
+        <div class="pest-title">2. {{ t["aphid"] }}</div>
+        <div class="pest-section"><strong>{{ t["affected_crops"] }}:</strong> Cabbage, Beans, Citrus Fruits</div>
+        <div class="pest-section"><strong>{{ t["symptoms"] }}:</strong> {{ t["aphid_symptoms"] }}</div>
+        <div class="pest-section"><strong>{{ t["solution"] }}:</strong> {{ t["aphid_solution"] }}</div>
+        <div class="pest-section"><strong>{{ t["diy"] }}:</strong> {{ t["aphid_diy"] }}</div>
+    </div>
+
+    <div class="pest-item">
+        <div class="pest-title">3. {{ t["root_rot"] }}</div>
+        <div class="pest-section"><strong>{{ t["affected_crops"] }}:</strong> Beans, Peppers, Cucumbers</div>
+        <div class="pest-section"><strong>{{ t["symptoms"] }}:</strong> {{ t["root_rot_symptoms"] }}</div>
+        <div class="pest-section"><strong>{{ t["solution"] }}:</strong> {{ t["root_rot_solution"] }}</div>
+        <div class="pest-section"><strong>{{ t["diy"] }}:</strong> {{ t["root_rot_diy"] }}</div>
+    </div>
+
+</div>
+
+<h2>{{ t["chat_title"] }}</h2>
+<div style="border:1px solid #ccc; padding:15px; border-radius:5px; max-width:600px;">
+    <div id="chat-box" style="min-height:150px; max-height:300px; overflow-y:auto;"></div>
+    <input type="text" id="user-msg" placeholder="{{ t['chat_placeholder'] }}" style="width:80%;">
+    <button onclick="sendMessage()">{{ t["send"] }}</button>
+</div>
+
+<h2>{{ t["detect_title"] }}</h2>
+<form method="POST" enctype="multipart/form-data" action="/detect_disease">
+    <input type="file" accept="image/*" capture="environment" name="image" required>
+    <button type="submit">{{ t["detect"] }}</button>
+</form>
+
+{% if disease_result %}
+<h3>{{ t["detected"] }}: {{ disease_result }}</h3>
+{% endif %}
+
+<script>
+function sendMessage() {
+    const msg = document.getElementById('user-msg').value;
+    if (!msg) return;
+
+    const chatBox = document.getElementById('chat-box');
+    chatBox.innerHTML += `<p><strong>You:</strong> ${msg}</p>`;
+
+    fetch('/chat', {
+        method: 'POST',
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: `message=${encodeURIComponent(msg)}`
+    })
+    .then(res => res.json())
+    .then(data => {
+        chatBox.innerHTML += `<p><strong>Bot:</strong> ${data.reply}</p>`;
+        document.getElementById('user-msg').value = '';
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+}
+</script>
+
+</body>
+</html>

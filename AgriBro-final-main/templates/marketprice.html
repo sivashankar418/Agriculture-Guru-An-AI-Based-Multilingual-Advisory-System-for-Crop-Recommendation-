@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+<head>
+    <title>{{ t["market_title"] }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 { color: #2c3e50; }
+        h2 { color: #4CAF50; }
+        h3 { margin-top: 10px; margin-bottom: 5px; }
+
+        .commodity {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 20px;
+        }
+
+        .table-box {
+            flex: 1;
+            min-width: 250px;
+            margin-right: 20px;
+        }
+
+        .chart-box {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+        }
+
+        th {
+            background-color: #eee;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: 300px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🌐 Language Selector -->
+<div style="position:fixed; top:15px; right:20px;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<h1>📈 {{ t["market_title"] }}</h1>
+
+{% if results %}
+    {% for item in results %}
+        <h2>{{ item.commodity }}</h2>
+
+        <div class="commodity">
+
+            <div class="table-box">
+                <h3>{{ t["last_two_months"] }}</h3>
+                <table>
+                    <tr>
+                        <th>{{ t["month"] }}</th>
+                        <th>{{ t["price"] }}</th>
+                    </tr>
+                    {% for row in item.last_two %}
+                    <tr>
+                        <td>{{ row.month }}</td>
+                        <td>₹{{ row.avg_modal_price }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <div class="table-box">
+                <h3>{{ t["next_six_months"] }}</h3>
+                <table>
+                    <tr>
+                        <th>{{ t["month"] }}</th>
+                        <th>{{ t["predicted_price"] }}</th>
+                    </tr>
+                    {% for row in item.next_six %}
+                    <tr>
+                        <td>{{ row.month }}</td>
+                        <td>₹{{ row.predicted_price }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <div class="chart-box">
+                <h3>📊 {{ t["price_trend"] }}</h3>
+                <canvas id="chart_{{ loop.index }}"></canvas>
+            </div>
+
+        </div>
+
+        <script>
+            const ctx{{ loop.index }} = document.getElementById('chart_{{ loop.index }}').getContext('2d');
+            new Chart(ctx{{ loop.index }}, {
+                type: 'line',
+                data: {
+                    labels: [
+                        {% for row in item.last_two %}'{{ row.month }}',{% endfor %}
+                        {% for row in item.next_six %}'{{ row.month }}',{% endfor %}
+                    ],
+                    datasets: [
+                        {
+                            label: '{{ t["actual"] }}',
+                            data: [{% for row in item.last_two %}{{ row.avg_modal_price }},{% endfor %}],
+                            borderColor: 'blue',
+                            fill: false
+                        },
+                        {
+                            label: '{{ t["predicted"] }}',
+                            data: [{% for row in item.last_two %}null,{% endfor %}{% for row in item.next_six %}{{ row.predicted_price }},{% endfor %}],
+                            borderColor: 'red',
+                            borderDash: [5,5],
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        x: { title: { display: true, text: '{{ t["month"] }}' }},
+                        y: { title: { display: true, text: '{{ t["price"] }} (₹)' }, beginAtZero: true }
+                    }
+                }
+            });
+        </script>
+    {% endfor %}
+{% else %}
+    <p>{{ t["no_data"] }}</p>
+{% endif %}
+
+<a href="/dashboard">← {{ t["back_to_dashboard"] }}</a>
+
+</body>
+</html>

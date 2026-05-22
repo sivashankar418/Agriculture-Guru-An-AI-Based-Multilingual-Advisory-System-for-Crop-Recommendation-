@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+<head>
+    <title>{{ t["current_crop_title"] }} - AgriGuru</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #4CAF50;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        form { margin-top: 20px; }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover { background: #3e8e41; }
+        .section { margin-top: 25px; }
+    </style>
+</head>
+
+<body>
+
+<!-- 🌐 Language Selector -->
+<div style="position:fixed; top:15px; right:20px; z-index:999;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<div class="container">
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div style="background:#dff0d8; padding:10px; border-radius:5px; color:#3c763d;">
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<h2>🌾 {{ t["my_current_crops"] }} - {{ name }}</h2>
+
+<form method="POST">
+    <label>{{ t["crop_name"] }}:</label>
+    <input type="text" name="crop_name" required>
+
+    <label>{{ t["seeding_date"] }}:</label>
+    <input type="date" name="seeding_date" required>
+
+    <button type="submit">{{ t["save_crop"] }}</button>
+</form>
+
+{% if crops %}
+<div class="section">
+    <h3>🌱 {{ t["your_crops"] }}:</h3>
+    <ul>
+        {% for crop in crops %}
+        <li>
+            <strong>{{ crop[0] }}</strong>
+            ({{ t["seeded_on"] }} {{ crop[1]|datetimeformat }})
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<div class="section">
+    <h3>🌍 {{ t["current_weather"] }}:</h3>
+    <p>{{ t["temperature"] }}: {{ current_temp }}°C</p>
+    <p>{{ t["humidity"] }}: {{ humidity }}%</p>
+    <p>{{ t["condition"] }}: {{ weather_desc }}</p>
+</div>
+
+<div class="section">
+    <h3>📊 {{ t["soil_report"] }}:</h3>
+    <p>{{ t["soil_type"] }}: {{ soil_type }}</p>
+</div>
+
+<div class="section">
+    <h3>🔗 {{ t["iot_data"] }}:</h3>
+    <p>{{ t["soil_humidity"] }}: {{ iot_humidity }}%</p>
+    <p><strong>{{ water_recommendation }}</strong></p>
+</div>
+
+</div>
+</body>
+</html>

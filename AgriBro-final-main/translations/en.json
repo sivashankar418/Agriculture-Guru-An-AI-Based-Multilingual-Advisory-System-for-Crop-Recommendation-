@@ -1,0 +1,221 @@
+{
+  "app_name": "AgriGuru",
+
+  "login": "Login",
+  "login_title": "AgriGuru Login",
+  "email": "Email",
+  "password": "Password",
+  "no_account": "Don't have an account? Register",
+
+  "register": "Register",
+  "name": "Name",
+  "location": "Location (lat, lon)",
+  "get_location": "Get Current Location",
+  "soil_type": "Soil Type",
+  "select": "-- Select --",
+  "loamy": "Loamy",
+  "sandy": "Sandy",
+  "clay": "Clay",
+  "black": "Black",
+  "red": "Red",
+  "land_size": "Land Size (acres)",
+  "water_source": "Water Sources",
+  "water_example": "Eg: Well, Canal",
+  "preferred_crops": "Preferred Crops",
+  "back_to_login": "← Back to Login",
+
+  "dashboard": "Dashboard",
+  "welcome_back": "Welcome back",
+  "assistant_tagline": "Your AI-powered Agriculture Assistant",
+
+  "ai_dashboard": "AI-Powered Agri Dashboard",
+  "current_crops": "My Current Crops",
+  "news": "News",
+  "logout": "Logout",
+
+  "weather": "Weather Forecast",
+  "weather_desc": "Access detailed weather predictions to plan farming activities.",
+
+  "market_price": "Market Price",
+  "market_price_desc": "Stay updated with real-time crop market prices.",
+
+  "pest": "Pest and Disease Guide",
+  "pest_desc": "Learn about pests, diseases, prevention and treatments.",
+
+  "tips": "Tips and FAQs",
+  "tips_desc": "Useful farming tips and frequently asked questions.",
+
+  "soil_report": "Soil Report",
+  "soil_report_desc": "Analyze soil health, nutrients and pH.",
+
+  "tn_crop": "Tamil Nadu Crop Recommender",
+  "tn_crop_desc": "Suggests crops based on climate and soil for Tamil Nadu.",
+
+  "weather_dashboard": "Weather Dashboard",
+
+  "current_weather": "Current Weather",
+  "temperature": "Temperature",
+  "humidity": "Humidity",
+  "condition": "Condition",
+  "weather_not_available": "Weather data not available for this location.",
+
+  "past_weather": "Past 5 Days Weather History",
+  "date": "Date",
+  "no_past_weather": "No past weather data available.",
+
+  "future_weather": "Predicted Weather for Next 1 Year (Demo)",
+  "month": "Month",
+  "predicted_temp": "Predicted Temp",
+  "predicted_humidity": "Predicted Humidity",
+
+  "annual_rainfall": "Annual Rainfall (Past 12 Months - Simulated)",
+  "total_rainfall": "Total Rainfall",
+  "rainfall": "Rainfall",
+
+  "back_to_dashboard": "← Back to Dashboard",
+  "market_title": "Market Price Predictions",
+  "last_two_months": "Last 2 Months (Actual)",
+  "next_six_months": "Next 6 Months (Predicted)",
+  "month": "Month",
+  "price": "Price",
+  "predicted_price": "Predicted Price",
+  "price_trend": "Price Trend",
+  "actual": "Actual",
+  "predicted": "Predicted",
+  "no_data": "No data to display.",
+  "back_to_dashboard": "Back to Dashboard",
+  "tips_title": "Farming Tips & FAQs Dashboard",
+
+  "general_tips": "General Farming Tips",
+  "tip_soil_test": "Test your soil before every planting season.",
+  "tip_crop_rotation": "Practice crop rotation to improve soil fertility.",
+  "tip_organic": "Use organic fertilizers and compost to boost soil health.",
+  "tip_weeds": "Regularly remove weeds to prevent crop competition.",
+
+  "pest_tips": "Pest & Disease Management Tips",
+  "tip_inspect": "Inspect crops weekly for pest or disease symptoms.",
+  "tip_neem": "Use neem oil or garlic-chili sprays for organic pest control.",
+  "tip_spacing": "Ensure proper spacing between crops to avoid disease spread.",
+  "tip_remove_infected": "Remove and destroy infected plants early.",
+
+  "water_tips": "Water Management Tips",
+  "tip_drip": "Adopt drip or sprinkler irrigation for efficient water usage.",
+  "tip_rainwater": "Harvest rainwater during monsoon to use during dry seasons.",
+  "tip_mulch": "Mulch around plants to retain soil moisture.",
+
+  "faq": "Frequently Asked Questions (FAQs)",
+  "q": "Q:",
+  "a": "A:",
+  "faq_soil_q": "How often should I test my soil?",
+  "faq_soil_a": "Ideally, once every year before sowing.",
+  "faq_pest_q": "What's the best natural pest control method?",
+  "faq_pest_a": "Neem oil spray is highly effective and safe for most crops.",
+  "faq_water_q": "How do I save water during irrigation?",
+  "faq_water_a": "Use drip irrigation and mulch to minimize water loss.",
+  "pest_title": "Pest and Disease Guide",
+
+  "affected_crops": "Affected Crops",
+  "symptoms": "Symptoms",
+  "solution": "Solution",
+  "diy": "DIY Remedy",
+
+  "leaf_spot": "Leaf Spot Disease (Fungal)",
+  "leaf_spot_symptoms": "Brown or black spots on leaves, yellowing, wilting.",
+  "leaf_spot_solution": "Use neem oil spray or recommended fungicide.",
+  "leaf_spot_diy": "Baking soda + vegetable oil + water spray.",
+
+  "aphid": "Aphid Infestation (Insect)",
+  "aphid_symptoms": "Curling leaves, sticky residue, distorted growth.",
+  "aphid_solution": "Neem oil or insecticidal soap.",
+  "aphid_diy": "Mild soap mixed in water spray.",
+
+  "root_rot": "Root Rot (Fungal)",
+  "root_rot_symptoms": "Wilting, yellowing, black mushy roots.",
+  "root_rot_solution": "Improve drainage and reduce watering.",
+  "root_rot_diy": "Cinnamon powder mixed in water.",
+
+  "chat_title": "Chat with AgriBot (Pest & Disease Helper)",
+  "chat_placeholder": "Ask about pests or diseases...",
+  "send": "Send",
+
+  "detect_title": "Plant Disease Detection (Camera)",
+  "detect": "Detect Disease",
+  "detected": "Disease Detected",
+  "soil_title": "Soil Health Report",
+  "soil_iot": "Auto Fetch From IoT Device",
+  "fetch_iot": "Fetch from IoT Sensor",
+  "soil_manual": "Enter Soil Data Manually",
+
+  "ph": "Soil pH",
+  "nitrogen": "Nitrogen (ppm)",
+  "phosphorus": "Phosphorus (ppm)",
+  "potassium": "Potassium (ppm)",
+  "moisture": "Moisture (%)",
+
+  "submit_soil": "Submit Soil Report",
+  "soil_result": "Soil Quality Result",
+  "soil_score": "Soil Quality",
+  "tn_title": "Tamil Nadu Crop Recommendation",
+  "tn_welcome": "Welcome",
+  "soil_type": "Soil Type",
+  "current_temp": "Current Temperature",
+  "annual_rainfall": "Annual Rainfall",
+  "enter_ph": "Enter Soil pH",
+  "get_recommendation": "Get Crop Recommendations",
+
+  "recommended_crops": "Recommended Crops",
+  "crop": "Crop",
+  "temp_range": "Temperature Range (°C)",
+  "ph_range": "pH Range",
+  "rainfall_range": "Rainfall Range (mm)",
+  "news_title": "Agri News & Updates",
+  "latest_news": "Latest Agriculture News",
+  "read_more": "Read More",
+  "no_news": "No news found. Please try again later.",
+  "no_description": "No description available.",
+  "ai_title": "AI-Powered Agri Dashboard",
+  "welcome": "Welcome",
+  "soil_type": "Soil Type",
+
+  "weather_forecast": "Weather Forecast",
+  "temperature": "Temperature",
+  "humidity": "Humidity",
+  "condition": "Condition",
+
+  "iot_irrigation": "IoT Humidity & Irrigation Tip",
+  "soil_humidity": "Soil Humidity",
+  "suggestion": "Suggestion",
+
+  "crop_status": "Crop Status",
+  "market_prices": "Market Prices",
+
+  "crop": "Crop",
+  "month": "Month",
+  "price": "Price",
+
+  "back_dashboard": "Back to Dashboard",
+  
+  "current_crop_title": "My Current Crop",
+  "my_current_crops": "My Current Crops",
+
+  "crop_name": "Crop Name",
+  "seeding_date": "Date of Seeding",
+  "save_crop": "Save Crop Details",
+
+  "your_crops": "Your Crops",
+  "seeded_on": "Seeded on",
+
+  "current_weather": "Current Weather",
+  "temperature": "Temperature",
+  "humidity": "Humidity",
+  "condition": "Condition",
+
+  "soil_report": "Soil Report",
+  "soil_type": "Soil Type",
+
+  "iot_data": "IoT Device Data (Simulated)",
+  "soil_humidity": "Soil Humidity"
+
+
+
+}

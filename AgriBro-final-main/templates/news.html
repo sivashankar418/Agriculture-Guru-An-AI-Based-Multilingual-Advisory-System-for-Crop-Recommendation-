@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t["news_title"] }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5fdf3;
+            padding: 30px;
+        }
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+        .news-item {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .news-title {
+            font-size: 20px;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        .news-desc {
+            font-size: 15px;
+            color: #555;
+        }
+        .news-link {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🌐 Language Selector -->
+<div style="position:fixed; top:15px; right:20px;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<h1>🌾 {{ t["latest_news"] }}</h1>
+
+{% if articles %}
+    {% for article in articles %}
+    <div class="news-item">
+        <div class="news-title">{{ article['title'] }}</div>
+        <div class="news-desc">
+            {{ article['description'] or t["no_description"] }}
+        </div>
+        <a class="news-link" href="{{ article['url'] }}" target="_blank">
+            {{ t["read_more"] }}
+        </a>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>{{ t["no_news"] }}</p>
+{% endif %}
+
+</body>
+</html>

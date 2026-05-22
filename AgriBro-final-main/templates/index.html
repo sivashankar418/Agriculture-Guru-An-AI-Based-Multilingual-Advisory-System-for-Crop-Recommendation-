@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+<head>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.png') }}">
+    <title>{{ t["app_name"] }} | {{ t["login"] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg">
+
+<!-- 🌐 Language Selector -->
+<div style="position:absolute; top:15px; right:20px;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<div class="container">
+    <img src="{{ url_for('static', filename='favicon.png') }}" class="logo" height="70" width="70">
+
+    <h2 class="titlegreen">{{ t["login_title"] }}</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li style="color:red;">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/login">
+        <input type="email" name="email" placeholder="{{ t['email'] }}" required>
+        <input type="password" name="password" placeholder="{{ t['password'] }}" required>
+
+        <button class="cssbuttons-io">
+          <span>
+            <img src="{{ url_for('static', filename='login.png') }}" class="loginlogo" height="20" width="20">
+            {{ t["login"] }}
+          </span>
+        </button>
+    </form>
+
+    <a href="{{ url_for('register') }}" class="titlegreen">
+        {{ t["no_account"] }}
+    </a>
+</div>
+
+</body>
+</html>

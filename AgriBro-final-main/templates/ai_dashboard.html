@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t["ai_title"] }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #9be15d, #00e3ae);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: auto;
+        }
+        h1 { text-align: center; color: #2f855a; }
+        h2 { color: #2b6cb0; margin-top: 30px; }
+        ul { padding-left: 20px; }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #2b6cb0;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px 12px;
+        }
+        th { background-color: #f4f4f4; }
+        .value-box {
+            background-color: #f7fff9;
+            padding: 12px 16px;
+            border-left: 5px solid #2f855a;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🌐 Language Selector -->
+<div style="position:fixed; top:15px; right:20px;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<div class="container">
+
+    <h1>🌾 {{ t["welcome"] }}, {{ name }}</h1>
+
+    <div class="value-box">
+        <strong>🧪 {{ t["soil_type"] }}:</strong> {{ soil_type }}
+    </div>
+
+    <h2>☁️ {{ t["weather_forecast"] }}</h2>
+    <ul>
+        <li><strong>{{ t["temperature"] }}:</strong> {{ temp }} °C</li>
+        <li><strong>{{ t["humidity"] }}:</strong> {{ humidity }}%</li>
+        <li><strong>{{ t["condition"] }}:</strong> {{ weather_desc }}</li>
+    </ul>
+
+    <h2>💧 {{ t["iot_irrigation"] }}</h2>
+    <ul>
+        <li><strong>{{ t["soil_humidity"] }}:</strong> {{ iot_humidity }}%</li>
+        <li><strong>{{ t["suggestion"] }}:</strong> {{ irrigation_tip }}</li>
+    </ul>
+
+    <h2>🌱 {{ t["crop_status"] }}</h2>
+    <p>{{ crop_display }}</p>
+
+    <h2>📊 {{ t["market_prices"] }}</h2>
+    <table>
+        <tr>
+            <th>{{ t["crop"] }}</th>
+            <th>{{ t["month"] }}</th>
+            <th>{{ t["price"] }} (₹)</th>
+        </tr>
+        {% for index, row in market_rates.iterrows() %}
+        <tr>
+            <td>{{ row['commodity_name'] }}</td>
+            <td>{{ row['month'].strftime('%Y-%m') }}</td>
+            <td>{{ row['avg_modal_price'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← {{ t["back_dashboard"] }}
+    </a>
+
+</div>
+</body>
+</html>

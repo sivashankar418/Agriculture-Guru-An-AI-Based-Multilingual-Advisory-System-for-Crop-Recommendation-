@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t["weather_dashboard"] }}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: url('/static/weather.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 50px 20px;
+    color: #1c3102;
+}
+.icons {
+    position: absolute;
+    top: 83px;
+    margin-left: 400px;
+}
+.main {
+    max-width: 1200px;
+    width: 100%;
+    padding: 40px;
+    background-color: #ceff5d;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.dashboard-header h1 {
+    font-size: 28px;
+    color: #233c00;
+    text-align: center;
+    margin: 0 0 20px;
+}
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 30px;
+}
+.left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.card {
+    background: #f4fbe5;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #2d4403;
+}
+h3 {
+    color: #39580f;
+    margin-top: 0;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+th {
+    background-color: #b0f427;
+}
+a.back-link {
+    text-decoration: none;
+    color: #39580f;
+    font-weight: bold;
+    margin-top: 20px;
+}
+    </style>
+</head>
+
+<body>
+
+<!-- 🌐 Language Selector -->
+<div style="position:fixed; top:15px; right:20px; z-index:999;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<div class="main">
+
+    <div class="dashboard-header">
+        <img src="{{ url_for('static', filename='weathericon.png') }}" class="icons" width="40px">
+        <h1>{{ t["weather_dashboard"] }}</h1>
+    </div>
+
+    <div class="dashboard-layout">
+
+        <!-- Current + Past -->
+        <div class="left-column">
+
+            <div class="card">
+                <h3>{{ t["current_weather"] }}</h3>
+                {% if 'main' in current_weather %}
+                    <p><strong>{{ t["temperature"] }}:</strong> {{ current_weather['main']['temp'] }}°C</p>
+                    <p><strong>{{ t["humidity"] }}:</strong> {{ current_weather['main']['humidity'] }}%</p>
+                    <p><strong>{{ t["condition"] }}:</strong> {{ current_weather['weather'][0]['description'] }}</p>
+                {% else %}
+                    <p>{{ t["weather_not_available"] }}</p>
+                {% endif %}
+            </div>
+
+            <div class="card">
+                <h3>{{ t["past_weather"] }}</h3>
+                {% if past_weather %}
+                    <table>
+                        <tr>
+                            <th>{{ t["date"] }}</th>
+                            <th>{{ t["temperature"] }} (°C)</th>
+                            <th>{{ t["humidity"] }} (%)</th>
+                        </tr>
+                        {% for day in past_weather %}
+                        <tr>
+                            <td>{{ day.date }}</td>
+                            <td>{{ day.temp }}</td>
+                            <td>{{ day.humidity }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <p>{{ t["no_past_weather"] }}</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <!-- Future Weather -->
+        <div class="card">
+            <h3>{{ t["future_weather"] }}</h3>
+            <table>
+                <tr>
+                    <th>{{ t["month"] }}</th>
+                    <th>{{ t["predicted_temp"] }} (°C)</th>
+                    <th>{{ t["predicted_humidity"] }} (%)</th>
+                </tr>
+                {% for month in future_weather %}
+                <tr>
+                    <td>{{ month['Month'] }}</td>
+                    <td>{{ month['Predicted Temp'] }}</td>
+                    <td>{{ month['Predicted Humidity'] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <!-- Rainfall -->
+        <div class="card">
+            <h3>{{ t["annual_rainfall"] }}</h3>
+            <p><strong>{{ t["total_rainfall"] }}:</strong> {{ annual_rainfall_total }} mm</p>
+            <table>
+                <tr>
+                    <th>{{ t["month"] }}</th>
+                    <th>{{ t["rainfall"] }} (mm)</th>
+                </tr>
+                {% for month in annual_rainfall_data %}
+                <tr>
+                    <td>{{ month['Month'] }}</td>
+                    <td>{{ month['Rainfall'] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+    </div>
+
+    <a href="/dashboard" class="back-link">
+        {{ t["back_to_dashboard"] }}
+    </a>
+
+</div>
+</body>
+</html>

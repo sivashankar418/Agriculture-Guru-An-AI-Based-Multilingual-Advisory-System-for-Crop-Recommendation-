@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t["tips_title"] }}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.png') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f9f1;
+            color: #2d3e30;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            grid-column: 1 / -1;
+            font-size: 26px;
+            color: #1f5722;
+            text-align: center;
+            border-bottom: 3px solid #92d35e;
+            padding-bottom: 15px;
+        }
+
+        .section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #74c365;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #285943;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background: #e9f7eb;
+            border-left: 5px solid #4caf50;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .faq-item strong {
+            color: #2d7a39;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🌐 Language Selector -->
+<div style="position:fixed; top:15px; right:20px; z-index:999;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<div class="dashboard-container">
+
+    <h1>🌿 {{ t["tips_title"] }}</h1>
+
+    <div class="section">
+        <h2>🌾 {{ t["general_tips"] }}</h2>
+        <ul>
+            <li>{{ t["tip_soil_test"] }}</li>
+            <li>{{ t["tip_crop_rotation"] }}</li>
+            <li>{{ t["tip_organic"] }}</li>
+            <li>{{ t["tip_weeds"] }}</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🐛 {{ t["pest_tips"] }}</h2>
+        <ul>
+            <li>{{ t["tip_inspect"] }}</li>
+            <li>{{ t["tip_neem"] }}</li>
+            <li>{{ t["tip_spacing"] }}</li>
+            <li>{{ t["tip_remove_infected"] }}</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>💧 {{ t["water_tips"] }}</h2>
+        <ul>
+            <li>{{ t["tip_drip"] }}</li>
+            <li>{{ t["tip_rainwater"] }}</li>
+            <li>{{ t["tip_mulch"] }}</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>❓ {{ t["faq"] }}</h2>
+
+        <div class="faq-item">
+            <strong>{{ t["q"] }}</strong> {{ t["faq_soil_q"] }}<br>
+            <strong>{{ t["a"] }}</strong> {{ t["faq_soil_a"] }}
+        </div>
+
+        <div class="faq-item">
+            <strong>{{ t["q"] }}</strong> {{ t["faq_pest_q"] }}<br>
+            <strong>{{ t["a"] }}</strong> {{ t["faq_pest_a"] }}
+        </div>
+
+        <div class="faq-item">
+            <strong>{{ t["q"] }}</strong> {{ t["faq_water_q"] }}<br>
+            <strong>{{ t["a"] }}</strong> {{ t["faq_water_a"] }}
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

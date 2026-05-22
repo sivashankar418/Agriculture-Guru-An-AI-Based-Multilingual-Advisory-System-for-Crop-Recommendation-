@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t["soil_title"] }}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.png') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5fdf3;
+            padding: 30px;
+        }
+        h1, h2 {
+            color: #2e7d32;
+        }
+        .report-section {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .result {
+            font-size: 20px;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🌐 Language Selector -->
+<div style="position:fixed; top:15px; right:20px;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<h1>🌱 {{ t["soil_title"] }}</h1>
+
+<section class="report-section">
+    <h2>📡 {{ t["soil_iot"] }}</h2>
+    <form method="POST" action="/soilreport">
+        <button type="submit" name="fetch_iot" value="1">
+            {{ t["fetch_iot"] }}
+        </button>
+    </form>
+</section>
+
+<section class="report-section">
+    <h2>✍️ {{ t["soil_manual"] }}</h2>
+    <form method="POST" action="/soilreport">
+        <label>{{ t["ph"] }}:</label>
+        <input type="number" name="ph" step="0.1" required>
+
+        <label>{{ t["nitrogen"] }}:</label>
+        <input type="number" name="nitrogen" required>
+
+        <label>{{ t["phosphorus"] }}:</label>
+        <input type="number" name="phosphorus" required>
+
+        <label>{{ t["potassium"] }}:</label>
+        <input type="number" name="potassium" required>
+
+        <label>{{ t["moisture"] }}:</label>
+        <input type="number" name="moisture" required>
+
+        <button type="submit">{{ t["submit_soil"] }}</button>
+    </form>
+</section>
+
+{% if soil_quality %}
+<section class="report-section">
+    <h2>📝 {{ t["soil_result"] }}</h2>
+    <div class="result">
+        {{ t["soil_score"] }}: {{ soil_quality }} / 100
+    </div>
+</section>
+{% endif %}
+
+</body>
+</html>

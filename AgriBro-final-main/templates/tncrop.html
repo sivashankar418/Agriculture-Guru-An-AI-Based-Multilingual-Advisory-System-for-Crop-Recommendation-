@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="{{ session['lang'] }}">
+<head>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.png') }}">
+    <title>{{ t["tn_title"] }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #4CAF50;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        p { font-size: 15px; margin: 10px 0; }
+        label { font-weight: bold; color: #333; }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background-color: #3e8e41; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+
+<body>
+
+<!-- 🌐 Language Selector -->
+<div style="position:fixed; top:15px; right:20px;">
+    <select onchange="window.location.href='/set_language/' + this.value;">
+        <option value="en" {% if session['lang']=='en' %}selected{% endif %}>English</option>
+        <option value="hi" {% if session['lang']=='hi' %}selected{% endif %}>हिन्दी</option>
+        <option value="te" {% if session['lang']=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="ta" {% if session['lang']=='ta' %}selected{% endif %}>தமிழ்</option>
+    </select>
+</div>
+
+<div class="container">
+
+    <h2>🌾 {{ t["tn_welcome"] }}, {{ name }}</h2>
+
+    <p><strong>{{ t["soil_type"] }}:</strong> {{ soil_type }}</p>
+    <p><strong>{{ t["current_temp"] }}:</strong> {{ temp }}°C</p>
+    <p><strong>{{ t["annual_rainfall"] }}:</strong> {{ rainfall }} mm</p>
+
+    <form method="post">
+        <label>{{ t["enter_ph"] }}:</label>
+        <input type="number" step="0.1" name="ph" required>
+        <button type="submit">{{ t["get_recommendation"] }}</button>
+    </form>
+
+    {% if crops %}
+        <h2>🌱 {{ t["recommended_crops"] }}</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>{{ t["crop"] }}</th>
+                    <th>{{ t["soil_type"] }}</th>
+                    <th>{{ t["temp_range"] }}</th>
+                    <th>{{ t["ph_range"] }}</th>
+                    <th>{{ t["rainfall_range"] }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for crop in crops %}
+                <tr>
+                    <td>{{ crop['Crop'] }}</td>
+                    <td>{{ crop['SoilType'] }}</td>
+                    <td>{{ crop['MinTemp'] }} - {{ crop['MaxTemp'] }}</td>
+                    <td>{{ crop['MinPH'] }} - {{ crop['MaxPH'] }}</td>
+                    <td>{{ crop['MinRainfall'] }} - {{ crop['MaxRainfall'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+</div>
+</body>
+</html>
